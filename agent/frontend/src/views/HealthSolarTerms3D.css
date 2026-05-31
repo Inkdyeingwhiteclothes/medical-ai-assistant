@@ -1,0 +1,345 @@
+ .health-solar-terms-3d.solar-page {
+   height: 100%;
+   min-height: 0;
+   display: flex;
+   flex-direction: column;
+   padding: 16px 20px;
+   color: #fff;
+   box-sizing: border-box;
+   position: relative;
+   overflow: hidden;
+ }
+
+.health-solar-terms-3d.solar-page--scroll {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+ .health-solar-terms-3d.solar-page::before {
+   content: '';
+   position: absolute;
+   inset: 0;
+   pointer-events: none;
+   background:
+     radial-gradient(900px 520px at 18% 22%, rgba(130, 180, 255, 0.18), rgba(0, 0, 0, 0) 60%),
+     radial-gradient(700px 520px at 82% 10%, rgba(210, 160, 255, 0.12), rgba(0, 0, 0, 0) 55%),
+     radial-gradient(800px 620px at 70% 85%, rgba(120, 255, 220, 0.08), rgba(0, 0, 0, 0) 60%);
+   opacity: 0.95;
+  filter: hue-rotate(var(--story-hue-rotate, 0deg)) saturate(1.8) contrast(1.25) brightness(1.08);
+  transition: filter 700ms ease;
+ }
+
+ .health-solar-terms-3d .solar-header,
+ .health-solar-terms-3d .solar-main {
+   position: relative;
+   z-index: 1;
+ }
+
+ .health-solar-terms-3d .solar-header {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 16px;
+   margin-bottom: 16px;
+ }
+
+.health-solar-terms-3d.solar-page--scroll .solar-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 12px 0;
+  margin-bottom: 8px;
+  backdrop-filter: none;
+  background: transparent;
+}
+
+.health-solar-terms-3d.solar-page--scroll .title-group {
+  display: none;
+}
+
+.health-solar-terms-3d.solar-page--scroll .solar-header {
+  justify-content: flex-end;
+}
+
+ .health-solar-terms-3d .title-group h2 {
+   margin: 0;
+   font-size: 22px;
+   font-weight: 600;
+ }
+
+ .health-solar-terms-3d .subtitle {
+   margin: 6px 0 0;
+   font-size: 13px;
+   opacity: 0.9;
+ }
+
+ .health-solar-terms-3d .header-actions {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+ }
+
+ .health-solar-terms-3d .mode-btn {
+   padding: 8px 14px;
+   border-radius: 999px;
+   border: 1px solid rgba(255, 255, 255, 0.65);
+   color: #fff;
+   font-size: 13px;
+   background: rgba(0, 0, 0, 0.22);
+   backdrop-filter: blur(10px);
+   cursor: pointer;
+   transition: all 0.2s ease;
+ }
+
+ .health-solar-terms-3d .mode-btn:hover {
+   background: rgba(0, 0, 0, 0.35);
+ }
+
+ .health-solar-terms-3d .back-btn {
+   padding: 8px 14px;
+   border-radius: 999px;
+   border: 1px solid rgba(255, 255, 255, 0.7);
+   color: #fff;
+   text-decoration: none;
+   font-size: 13px;
+   backdrop-filter: blur(8px);
+   background: rgba(0, 0, 0, 0.2);
+   transition: all 0.2s ease;
+ }
+
+ .health-solar-terms-3d .back-btn:hover {
+   background: rgba(0, 0, 0, 0.35);
+ }
+
+.health-solar-terms-3d.solar-page--scroll .mode-btn,
+.health-solar-terms-3d.solar-page--scroll .back-btn {
+  border-color: transparent;
+}
+
+ .health-solar-terms-3d .solar-main {
+   flex: 1;
+   display: flex;
+   gap: 16px;
+   min-height: 0;
+ }
+
+ .health-solar-terms-3d .solar-main--scroll {
+   display: block;
+ }
+
+ .health-solar-terms-3d .canvas-wrapper {
+   position: relative;
+   flex: 1;
+   border-radius: 16px;
+   background: rgba(0, 0, 0, 0.25);
+   backdrop-filter: blur(10px);
+   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.33);
+   overflow: hidden;
+ }
+
+ .health-solar-terms-3d .canvas-wrapper--fixed {
+   position: fixed;
+  inset: 76px 16px 16px 16px;
+   z-index: 0;
+ }
+
+.health-solar-terms-3d.solar-page--scroll .canvas-wrapper--fixed {
+  pointer-events: none;
+}
+
+ .health-solar-terms-3d .canvas-overlay-tip {
+   position: absolute;
+   left: 16px;
+   bottom: 16px;
+   font-size: 12px;
+   padding: 6px 10px;
+   background: rgba(0, 0, 0, 0.35);
+   border-radius: 999px;
+   pointer-events: none;
+ }
+
+ .health-solar-terms-3d .scroll-story {
+   position: relative;
+   z-index: 1;
+   width: min(760px, 100%);
+   margin-left: auto;
+   margin-right: auto;
+   padding: 0 0 20px;
+ }
+
+.health-solar-terms-3d.solar-page--scroll .scroll-story {
+  width: min(680px, 92vw);
+  margin-left: auto;
+  margin-right: 4vw;
+}
+
+ .health-solar-terms-3d .story-section {
+   min-height: 100vh;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   padding: 26px 0;
+   box-sizing: border-box;
+ }
+
+.health-solar-terms-3d.solar-page--scroll .story-section {
+  min-height: 78vh;
+  padding: 14px 0;
+}
+
+ .health-solar-terms-3d .story-card {
+   width: min(720px, 92vw);
+   border-radius: 16px;
+   padding: 18px 18px 16px;
+   background: rgba(0, 0, 0, 0.38);
+   backdrop-filter: blur(14px);
+   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+   border: 1px solid rgba(255, 255, 255, 0.08);
+ }
+
+.health-solar-terms-3d.solar-page--scroll .story-card {
+  width: min(640px, 86vw);
+}
+
+ .health-solar-terms-3d .story-top {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   margin-bottom: 10px;
+ }
+
+ .health-solar-terms-3d .story-title {
+   margin: 0;
+   font-size: 22px;
+   letter-spacing: 0.5px;
+ }
+
+ .health-solar-terms-3d .info-panel {
+   width: 320px;
+   max-width: 360px;
+   min-width: 260px;
+   border-radius: 16px;
+   background: rgba(0, 0, 0, 0.35);
+   backdrop-filter: blur(14px);
+   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+   padding: 16px 18px;
+   box-sizing: border-box;
+   display: flex;
+   flex-direction: column;
+   transform: translateX(8px);
+   opacity: 0.95;
+   transition: transform 0.25s ease, opacity 0.25s ease;
+ }
+
+ .health-solar-terms-3d .info-panel--visible {
+   transform: translateX(0);
+   opacity: 1;
+ }
+
+ .health-solar-terms-3d .info-content {
+   flex: 1;
+ }
+
+ .health-solar-terms-3d .info-empty h3 {
+   margin: 0 0 8px;
+ }
+
+ .health-solar-terms-3d .info-empty p {
+   margin: 0;
+   font-size: 13px;
+   opacity: 0.9;
+ }
+
+ .health-solar-terms-3d .term-name {
+   margin: 0 0 6px;
+   font-size: 20px;
+ }
+
+ .health-solar-terms-3d .term-season-tag {
+   display: inline-block;
+   padding: 2px 10px;
+   font-size: 12px;
+   border-radius: 999px;
+   background: rgba(0, 0, 0, 0.35);
+ }
+
+ .health-solar-terms-3d .term-season-tag[data-season='spring'] {
+   background: rgba(168, 224, 99, 0.28);
+ }
+
+ .health-solar-terms-3d .term-season-tag[data-season='summer'] {
+   background: rgba(255, 153, 102, 0.28);
+ }
+
+ .health-solar-terms-3d .term-season-tag[data-season='autumn'] {
+   background: rgba(246, 211, 101, 0.28);
+ }
+
+ .health-solar-terms-3d .term-season-tag[data-season='winter'] {
+   background: rgba(94, 231, 223, 0.28);
+ }
+
+ .health-solar-terms-3d .info-section {
+   margin-top: 14px;
+ }
+
+ .health-solar-terms-3d .info-section h4 {
+   margin: 0 0 4px;
+   font-size: 14px;
+ }
+
+ .health-solar-terms-3d .info-section p {
+   margin: 0;
+   font-size: 13px;
+   line-height: 1.6;
+ }
+
+ @media (max-width: 960px) {
+   .health-solar-terms-3d.solar-page {
+     padding: 12px;
+   }
+
+  .health-solar-terms-3d.solar-page--scroll {
+    padding: 12px;
+  }
+
+   .health-solar-terms-3d .solar-main {
+     flex-direction: column;
+   }
+
+   .health-solar-terms-3d .info-panel {
+     width: 100%;
+     max-width: 100%;
+     transform: translateY(8px);
+   }
+
+   .health-solar-terms-3d .info-panel--visible {
+     transform: translateY(0);
+   }
+
+   .health-solar-terms-3d .canvas-wrapper--fixed {
+    inset: 72px 12px 12px 12px;
+   }
+
+  .health-solar-terms-3d.solar-page--scroll .story-section {
+    min-height: 74vh;
+    padding: 12px 0;
+  }
+
+  .health-solar-terms-3d.solar-page--scroll .scroll-story {
+    width: min(680px, 100%);
+    margin-right: 0;
+  }
+
+  .health-solar-terms-3d.solar-page--scroll .story-card {
+    width: min(640px, 92vw);
+  }
+ }
+

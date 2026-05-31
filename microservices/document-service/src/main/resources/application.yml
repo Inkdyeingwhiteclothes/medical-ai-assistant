@@ -1,0 +1,65 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: document-service
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/medical_ai?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: your-database-password
+  
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+
+ai:
+  embedding:
+    api:
+      url: https://api.openai.com/v1/embeddings
+      key: your-openai-api-key-here
+    model: text-embedding-ada-002
+    fallback:
+      enabled: true
+
+rag:
+  vector-store:
+    enabled: false
+    provider: qdrant
+  qdrant:
+    host: ${QDRANT_HOST:localhost}
+    port: ${QDRANT_PORT:6333}
+    collection: ${QDRANT_COLLECTION:document_chunks}
+    api-key: ${QDRANT_API_KEY:}
+    timeout-ms: ${QDRANT_TIMEOUT_MS:5000}
+    backfill:
+      on-startup: ${QDRANT_BACKFILL_ON_STARTUP:false}
+      batch-size: ${QDRANT_BACKFILL_BATCH_SIZE:100}
+  chunk:
+    size: 500
+    overlap: 50
+
+# 文件上传存储路径
+file:
+  upload:
+    base-path: uploads/documents
+
+# Redis配置将从Nacos的common.yaml读取

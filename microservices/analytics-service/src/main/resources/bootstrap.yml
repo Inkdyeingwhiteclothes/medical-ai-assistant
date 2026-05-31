@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: analytics-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: 17a13ffb-d917-4412-a95d-a99eb0ca921e
+        fail-fast: false
+      config:
+        server-addr: localhost:8848
+        namespace: 17a13ffb-d917-4412-a95d-a99eb0ca921e
+        file-extension: yaml
+        fail-fast: false
+        shared-configs:
+          - data-id: application-common.yaml
+            refresh: true

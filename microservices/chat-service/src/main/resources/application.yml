@@ -1,0 +1,88 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: chat-service
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/medical_ai?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: your-database-password
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+
+ai:
+  thinking:
+    enabled: true
+  default-model: deepseek-v4-flash
+  models:
+    deepseek-v4-flash:
+      label: DeepSeek V4 Flash
+      url: https://api.deepseek.com/chat/completions
+      key: ${DEEPSEEK_API_KEY:your-deepseek-api-key-here}
+      model-name: deepseek-v4-flash
+      enabled: true
+      stream-supported: true
+    deepseek-v4-pro:
+      label: DeepSeek V4 Pro
+      url: https://api.deepseek.com/chat/completions
+      key: ${DEEPSEEK_API_KEY:your-deepseek-api-key-here}
+      model-name: deepseek-v4-pro
+      enabled: true
+      stream-supported: true
+    medical-local-r1:
+      label: Medical Local R1
+      url: ${LOCAL_MEDICAL_API_URL:http://127.0.0.1:6006/v1/chat/completions}
+      key: ${LOCAL_MEDICAL_API_KEY:}
+      model-name: medical-local-r1
+      enabled: true
+      stream-supported: true
+  embedding:
+    api:
+      url: https://api.openai.com/v1/embeddings
+      key: your-openai-api-key-here
+    model: text-embedding-ada-002
+    fallback:
+      enabled: true
+
+rag:
+  enabled: true
+  retrieval:
+    mode: legacy
+    topk: 3
+    fetch_k: 10
+    min_score: 0.30
+  chunk:
+    size: 500
+    overlap: 50
+
+performance:
+  quick_response:
+    enabled: true
+  rag:
+    skip_for_greeting: true
+
+prompt:
+  fewshot:
+    enabled: true
+  context:
+    max_turns: 5
+  system:
+    base: "你是一名专业的医疗AI助手，请用通俗易懂的语言回答用户的医疗健康问题。"
+    with_context: "你是一名专业的医疗AI助手，请基于提供的参考资料，用通俗易懂的语言回答用户的医疗健康问题。"
+  medical_disclaimer: "注意：你提供的建议仅供参考，不能替代专业医疗诊断。如有严重症状或紧急情况，请及时就医或拨打急救电话。"
+
+# Redis配置将从 Nacos 的 common.yaml 读取

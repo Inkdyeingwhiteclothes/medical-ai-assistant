@@ -1,0 +1,166 @@
+# ===========================
+# Java / Maven
+# ===========================
+**/target/
+*.jar
+*.war
+*.ear
+*.class
+*.log
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# ===========================
+# IDE
+# ===========================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+.metadata/
+bin/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Windsurf
+.windsurf/
+
+# ===========================
+# Node.js / Frontend
+# ===========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Frontend cache
+.cache/
+.temp/
+.eslintcache
+*.tsbuildinfo
+
+# ===========================
+# Python
+# ===========================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# ===========================
+# Database
+# ===========================
+*.sql.backup
+*.db
+*.sqlite
+*.sqlite3
+
+# ===========================
+# Logs
+# ===========================
+logs/
+*.log
+log/
+hs_err_pid*.log
+
+# ===========================
+# OS
+# ===========================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ===========================
+# Application Specific
+# ===========================
+# Uploads
+microservices/uploads/documents/*
+!microservices/uploads/documents/.gitkeep
+
+# Nacos local data
+microservices/nacos/data/
+microservices/nacos/logs/
+
+# Configuration (keep templates only)
+# Uncomment if you want to ignore local config files
+# **/application-local.yml
+# **/application-dev.yml
+
+# ===========================
+# Security
+# ===========================
+# Never commit these files
+*.pem
+*.key
+*.p12
+*.jks
+.env
+.env.local
+.env.*.local
+secrets/
+credentials/
+
+# ===========================
+# Testing
+# ===========================
+coverage/
+*.cover
+.hypothesis/
+.pytest_cache/
+test-results/
+
+# ===========================
+# Documentation
+# ===========================
+# Keep documentation, but ignore generated docs
+# docs/_build/
+# docs/.doctrees/
+
+# ===========================
+# Temporary files
+# ===========================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.#*
+
+# ===========================
+# Package managers
+# ===========================
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

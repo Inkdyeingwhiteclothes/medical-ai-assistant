@@ -1,0 +1,33 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: session-service
+  main:
+    allow-bean-definition-overriding: true
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/medical_sessions
+      auto-index-creation: true
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 5000
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+
+logging:
+  level:
+    com.medical.session: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh,health,info

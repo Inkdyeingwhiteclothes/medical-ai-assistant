@@ -1,0 +1,107 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  
+  # 文件上传配置（支持大文件上传）
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+  
+  # 编解码配置
+  codec:
+    max-in-memory-size: 10MB
+  
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      
+      # HTTP客户端配置
+      httpclient:
+        max-header-size: 10MB
+        connect-timeout: 30000
+        response-timeout: 30s
+      
+      routes:
+        # 用户服务路由
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+        
+        # 聊天服务路由
+        - id: chat-service
+          uri: lb://chat-service
+          predicates:
+            - Path=/api/chat/**
+          filters:
+            - StripPrefix=1
+            - name: AuthFilter
+        
+        # 文档服务路由
+        - id: document-service
+          uri: lb://document-service
+          predicates:
+            - Path=/api/document/**
+          filters:
+            - StripPrefix=1
+            - name: AuthFilter
+        
+        # 管理员用户管理路由
+        - id: admin-user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/admin/user/**
+          filters:
+            - StripPrefix=1
+            - name: AuthFilter
+
+        - id: admin-prompt-service
+          uri: lb://chat-service
+          predicates:
+            - Path=/api/admin/prompt,/api/admin/prompt/**
+          filters:
+            - StripPrefix=1
+            - name: AuthFilter
+        
+        # 使用统计路由
+        - id: usage-service
+          uri: lb://chat-service
+          predicates:
+            - Path=/api/usage/**
+          filters:
+            - StripPrefix=1
+            - name: AuthFilter
+      
+      # 全局 CORS 配置
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowed-headers: "*"
+            allow-credentials: false
+            max-age: 3600
+
+# JWT 和 Eureka 配置从 application-common.yaml 自动继承，无需重复定义
+
+# 日志配置
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.medical.gateway: DEBUG

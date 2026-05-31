@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+        namespace: 17a13ffb-d917-4412-a95d-a99eb0ca921e
+        group: DEFAULT_GROUP
+      config:
+        server-addr: localhost:8848
+        namespace: 17a13ffb-d917-4412-a95d-a99eb0ca921e
+        file-extension: yaml
+        shared-configs:
+          - data-id: application-common.yaml
+            refresh: true

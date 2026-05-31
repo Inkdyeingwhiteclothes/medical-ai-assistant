@@ -1,0 +1,55 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: document-service
+  
+  # 数据源配置从 application-common.yaml 继承
+  datasource:
+    driver-class-name: ${datasource.driver-class-name}
+    url: ${datasource.url}
+    username: ${datasource.username}
+    password: ${datasource.password}
+  
+  # 文件上传配置
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# AI Embedding 配置
+ai:
+  embedding:
+    api:
+      # 阿里云 DashScope Embedding API（OpenAI 兼容接口）
+      url: https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings
+      key: your-dashscope-api-key-here
+    # 推荐使用 text-embedding-v4（性能最强，支持100+语种）
+    model: text-embedding-v4
+    # 向量维度（可选：2048, 1536, 1024, 768, 512, 256, 128, 64，默认1024）
+    dimension: 1024
+    timeout:
+      connect: 5000
+      read: 30000
+    fallback:
+      enabled: true
+
+# RAG 配置
+rag:
+  chunk:
+    size: 500
+    overlap: 50
+
+# 文件存储配置
+file:
+  upload:
+    base-path: uploads/documents
+
+# MyBatis-Plus、JWT、Eureka 配置从 application-common.yaml 自动继承
+
+# 日志配置
+logging:
+  level:
+    com.medical.document: DEBUG

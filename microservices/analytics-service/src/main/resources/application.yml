@@ -1,0 +1,14 @@
+server:
+  port: 8087
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/medical_analytics
+      auto-index-creation: true
+  cloud:
+    nacos:
+      discovery:
+        fail-fast: false
+      config:
+        fail-fast: false

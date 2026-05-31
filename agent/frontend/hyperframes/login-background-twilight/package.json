@@ -1,0 +1,11 @@
+{
+  "name": "login-background-twilight",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "set \"PATH=C:\\Users\\LEGION\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-essentials_build\\bin;%PATH%\" && npx --yes hyperframes@0.4.42 preview",
+    "check": "set \"PATH=C:\\Users\\LEGION\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-essentials_build\\bin;%PATH%\" && npx --yes hyperframes@0.4.42 lint && set \"PATH=C:\\Users\\LEGION\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-essentials_build\\bin;%PATH%\" && npx --yes hyperframes@0.4.42 validate && set \"PATH=C:\\Users\\LEGION\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-essentials_build\\bin;%PATH%\" && npx --yes hyperframes@0.4.42 inspect",
+    "render": "set \"PATH=C:\\Users\\LEGION\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-essentials_build\\bin;%PATH%\" && npx --yes hyperframes@0.4.42 render",
+    "publish": "set \"PATH=C:\\Users\\LEGION\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg.Essentials_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-essentials_build\\bin;%PATH%\" && npx --yes hyperframes@0.4.42 publish"
+  }
+}

@@ -1,0 +1,117 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  
+  # 文件上传配置（网关层）
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+  
+  # 编解码配置
+  codec:
+    max-in-memory-size: 10MB
+  
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      
+      # HTTP客户端配置
+      httpclient:
+        max-header-size: 10MB
+      
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+        
+        - id: chat-service
+          uri: lb://chat-service
+          predicates:
+            - Path=/api/chat/**
+          filters:
+            - StripPrefix=1
+            - AuthFilter
+        
+        - id: document-service
+          uri: lb://document-service
+          predicates:
+            - Path=/api/document/**
+          filters:
+            - StripPrefix=1
+            - AuthFilter
+        
+        - id: admin-user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/admin/user/**
+          filters:
+            - StripPrefix=1
+            - AuthFilter
+
+        - id: admin-prompt-service
+          uri: lb://chat-service
+          predicates:
+            - Path=/api/admin/prompt,/api/admin/prompt/**
+          filters:
+            - StripPrefix=1
+            - AuthFilter
+        
+        - id: usage-service
+          uri: lb://analytics-service
+          predicates:
+            - Path=/api/usage/**
+          filters:
+            - StripPrefix=1
+            - AuthFilter
+        
+        - id: session-service
+          uri: lb://session-service
+          predicates:
+            - Path=/api/session/**
+          filters:
+            - StripPrefix=1
+            - AuthFilter
+        
+        - id: analytics-service
+          uri: lb://analytics-service
+          predicates:
+            - Path=/api/analytics/**
+          filters:
+            - StripPrefix=1
+            - AuthFilter
+      
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowed-origins: "*"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowed-headers: "*"
+            allow-credentials: false
+
+# Eureka 配置已禁用，使用 Nacos 作为服务注册中心
+# eureka:
+#   client:
+#     service-url:
+#       defaultZone: http://localhost:8761/eureka/
+#   instance:
+#     prefer-ip-address: true
+
+jwt:
+  secret: your-jwt-secret-key-here-please-change-in-production

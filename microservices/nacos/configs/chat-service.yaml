@@ -1,0 +1,100 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: chat-service
+  main:
+    allow-bean-definition-overriding: true
+  
+  # 数据源配置从 application-common.yaml 继承
+  datasource:
+    driver-class-name: ${datasource.driver-class-name}
+    url: ${datasource.url}
+    username: ${datasource.username}
+    password: ${datasource.password}
+
+# AI API 配置
+ai:
+  thinking:
+    enabled: true
+  default-model: deepseek-v4-flash
+  models:
+    deepseek-v4-flash:
+      label: DeepSeek V4 Flash
+      url: https://api.deepseek.com/chat/completions
+      key: your-deepseek-api-key-here
+      model-name: deepseek-v4-flash
+      enabled: true
+      stream-supported: true
+    deepseek-v4-pro:
+      label: DeepSeek V4 Pro
+      url: https://api.deepseek.com/chat/completions
+      key: your-deepseek-api-key-here
+      model-name: deepseek-v4-pro
+      enabled: true
+      stream-supported: true
+    medical-local-r1:
+      label: Medical Local R1
+      url: http://127.0.0.1:6006/v1/chat/completions
+      key: your-local-api-key-here
+      model-name: medical-local-r1
+      enabled: true
+      stream-supported: true
+  embedding:
+    api:
+      # 阿里云 DashScope Embedding API（OpenAI 兼容接口）
+      url: https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings
+      key: your-dashscope-api-key-here
+    # 与 document-service 保持一致，统一使用 text-embedding-v4
+    model: text-embedding-v4
+    # text-embedding-v4 支持 1024 维向量
+    dimension: 1024
+    timeout:
+      connect: 10000
+      read: 60000
+    fallback:
+      enabled: true
+
+# RAG 配置
+rag:
+  enabled: true
+  retrieval:
+    topk: 3
+    fetch_k: 10
+    min_score: 0.30
+  chunk:
+    size: 500
+    overlap: 50
+
+# 性能优化配置
+performance:
+  quick_response:
+    enabled: true
+  rag:
+    skip_for_greeting: true
+
+# 提示词工程配置
+prompt:
+  fewshot:
+    enabled: true
+  context:
+    max_turns: 5
+  system:
+    base: "你是一名专业的医疗AI助手，请用通俗易懂的语言回答用户的医疗健康问题。"
+    with_context: "你是一名专业的医疗AI助手，请基于提供的参考资料，用通俗易懂的语言回答用户的医疗健康问题。"
+  medical_disclaimer: "注意：你提供的建议仅供参考，不能替代专业医疗诊断。如有严重症状或紧急情况，请及时就医或拨打急救电话。"
+
+# MyBatis-Plus、JWT、Eureka 配置从 application-common.yaml 自动继承
+
+# 日志配置
+logging:
+  level:
+    com.medical.chat: DEBUG
+
+# Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh,health,info
